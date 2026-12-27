@@ -312,6 +312,14 @@
             </p>
         </div>
     </footer>
-
+<script>
+  function sendHeight() {
+    var h = document.documentElement.scrollHeight;
+    window.parent.postMessage({ odmHeight: h }, "*");
+  }
+  window.addEventListener("load", sendHeight);
+  window.addEventListener("resize", sendHeight);
+  new ResizeObserver(sendHeight).observe(document.body);
+</script>
 </body>
 </html>
